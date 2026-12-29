@@ -342,3 +342,29 @@ p { margin: 0 0 1em; }
 .video-section { padding-bottom: 24px; }
 .video-card { margin: 0 auto; width: min(260px, 70vw); border-radius: 38px; padding: 8px; background: var(--white); box-shadow: var(--shadow-lg); }
 .video-card video { display: block; width: 100%; height: auto; border-radius: 30px; background: #bfe8f7; }
+
+/* Rejillas de palabras con dibujo y voz (scripts/web/palabras.py) */
+.post-body .palabras { list-style: none; padding: 0; margin: 1em 0 1.6em; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); }
+.post-body .palabras li { margin: 0; }
+.palabra { width: 100%; height: 100%; font: inherit; color: var(--ink); background: var(--white); border: 2px solid var(--line); border-radius: 20px; padding: 14px 8px 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; box-shadow: var(--shadow); }
+.palabra img { width: 96px; height: 96px; }
+.palabra strong { font-family: "Fredoka", "Nunito", sans-serif; font-weight: 600; color: var(--deep); margin-top: 8px; font-size: 1.15rem; }
+.palabra span { color: var(--muted); font-size: 0.95rem; }
+.post-body .palabra:focus-visible, .palabras-imprimir .button:focus-visible { outline-color: var(--deep); }
+.palabras-aviso { position: sticky; top: 90px; z-index: 2; margin: 0; background: var(--sand); border-radius: 12px; }
+.palabras-aviso:not(:empty) { padding: 10px 16px; font-weight: 700; }
+.palabras-imprimir .button { font: inherit; font-weight: 800; border: 0; cursor: pointer; }
+.palabra:hover { border-color: var(--ocean); }
+.palabra.suena { border-color: var(--coral); background: var(--sand); }
+@media print {
+  body:has(.con-palabras) { background: none; }
+  body:has(.con-palabras) :is(.top, footer, .skip-link, .related-section, .offer, .post-meta, .lead, .eyebrow, .toc) { display: none; }
+  .con-palabras .post-body > *:not(.palabras):not(h3:has(+ .palabras)) { display: none; }
+  .con-palabras .page-hero, .con-palabras .section { padding: 0; background: none; }
+  .con-palabras .wrap { width: 100%; }
+  .con-palabras h1 { font-size: 18pt; }
+  .con-palabras h3 { margin: 10pt 0 4pt; break-after: avoid; }
+  .con-palabras .palabras { grid-template-columns: repeat(3, 1fr); gap: 0; margin: 0; }
+  .con-palabras .palabras li { break-inside: avoid; }
+  .palabra { border: 1px dashed #9aa7ad; border-radius: 0; box-shadow: none; padding: 10pt 4pt; }
+}
